@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="330" viewBox="0 0 900 330" role="img" aria-label="Contribution activity: 844 total contributions, current streak 1 days, longest streak 13 days">
+<title>Contribution activity: 844 total contributions, current streak 1 days, longest streak 13 days</title>
+<style>
+  text { font-family: -apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif; fill: #E6EDF3; }
+  .mono { font-family: ui-monospace,SFMono-Regular,'Cascadia Code',Consolas,'Liberation Mono',Menlo,monospace; }
+  .title { font-size: 15px; font-weight: 600; }
+  .muted { fill: #8B949E; }
+  .label { font-size: 12px; fill: #8B949E; }
+  .num { font-size: 26px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .small { font-size: 11px; fill: #8B949E; }
+  .tab { font-variant-numeric: tabular-nums; }
+  .fade { animation: fade .6s ease-out backwards; }
+  .grow { transform-box: fill-box; transform-origin: left center; animation: grow .9s cubic-bezier(.2,.7,.2,1) backwards; }
+  .rise { transform-box: fill-box; transform-origin: center bottom; animation: rise .8s cubic-bezier(.2,.7,.2,1) backwards; }
+  .draw { stroke-dasharray: 2400; stroke-dashoffset: 0; animation: draw 2s ease-out backwards; }
+  .pulse { transform-box: fill-box; transform-origin: center; animation: pulse 2s ease-out infinite; }
+  @keyframes fade { from { opacity: 0; transform: translateY(6px); } }
+  @keyframes grow { from { transform: scaleX(0); } }
+  @keyframes rise { from { transform: scaleY(0); } }
+  @keyframes draw { from { stroke-dashoffset: 2400; } }
+  @keyframes pulse { from { transform: scale(1); opacity: .7; } to { transform: scale(2.6); opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; } .pulse { display: none; } }
+</style>
+<defs>
+  <linearGradient id="brand" x1="0" x2="1" y1="0" y2="0">
+    <stop offset="0" stop-color="#58A6FF"/><stop offset="1" stop-color="#A371F7"/>
+  </linearGradient>
+</defs>
+<rect x="0.5" y="0.5" width="899" height="329" rx="12" fill="#0D1117" stroke="#30363D"/>
+<rect x="24" y="22" width="4" height="16" rx="2" fill="url(#brand)"/>
+<text x="36" y="35" class="title">Contribution activity · last 52 weeks</text>
+
+<defs>
+  <linearGradient id="area" x1="0" x2="0" y1="0" y2="1">
+    <stop offset="0" stop-color="#58A6FF" stop-opacity=".35"/><stop offset="1" stop-color="#58A6FF" stop-opacity="0"/>
+  </linearGradient>
+</defs>
+<g class="fade" style="animation-delay:0.1s">
+  <text x="24" y="72" class="label">Total contributions</text>
+  <text x="24" y="104" class="num">844</text>
+  <text x="24" y="124" class="small">since Nov 9, 2025</text>
+</g>
+<g class="fade" style="animation-delay:0.18s">
+  <text x="242" y="72" class="label">Current streak</text>
+  <text x="242" y="104" class="num">1 day</text>
+  <text x="242" y="124" class="small">keep it going</text>
+</g>
+<g class="fade" style="animation-delay:0.26s">
+  <text x="460" y="72" class="label">Longest streak</text>
+  <text x="460" y="104" class="num">13 days</text>
+  <text x="460" y="124" class="small">personal best</text>
+</g>
+<g class="fade" style="animation-delay:0.33999999999999997s">
+  <text x="678" y="72" class="label">Best day</text>
+  <text x="678" y="104" class="num">49</text>
+  <text x="678" y="124" class="small">Dec 3, 2025</text>
+</g>
+<line x1="56" x2="872" y1="284" y2="284" stroke="#21262D" />
+<text x="46" y="288" class="small" text-anchor="end">0</text>
+<line x1="56" x2="872" y1="252" y2="252" stroke="#21262D" stroke-dasharray="3 4"/>
+<text x="46" y="256" class="small" text-anchor="end">19</text>
+<line x1="56" x2="872" y1="220" y2="220" stroke="#21262D" stroke-dasharray="3 4"/>
+<text x="46" y="224" class="small" text-anchor="end">38</text>
+<line x1="56" x2="872" y1="188" y2="188" stroke="#21262D" stroke-dasharray="3 4"/>
+<text x="46" y="192" class="small" text-anchor="end">57</text>
+<line x1="56" x2="872" y1="156" y2="156" stroke="#21262D" stroke-dasharray="3 4"/>
+<text x="46" y="160" class="small" text-anchor="end">76</text>
+<text x="56.0" y="304" class="small" text-anchor="middle">Dec</text><text x="120.0" y="304" class="small" text-anchor="middle">Jan</text><text x="184.0" y="304" class="small" text-anchor="middle">Feb</text><text x="248.0" y="304" class="small" text-anchor="middle">Mar</text><text x="328.0" y="304" class="small" text-anchor="middle">Apr</text><text x="392.0" y="304" class="small" text-anchor="middle">May</text><text x="472.0" y="304" class="small" text-anchor="middle">Jun</text><text x="536.0" y="304" class="small" text-anchor="middle">Jul</text><text x="600.0" y="304" class="small" text-anchor="middle">Aug</text><text x="680.0" y="304" class="small" text-anchor="middle">Sep</text><text x="744.0" y="304" class="small" text-anchor="middle">Oct</text><text x="808.0" y="304" class="small" text-anchor="middle">Nov</text>
+<path d="M56.0,252.0 C58.7,256.2 66.7,275.0 72.0,277.3 C77.3,279.5 82.7,266.9 88.0,265.5 C93.3,264.1 98.7,267.7 104.0,268.8 C109.3,270.0 114.7,271.6 120.0,272.2 C125.3,272.8 130.7,270.2 136.0,272.2 C141.3,274.2 146.7,282.9 152.0,284.0 C157.3,285.1 162.7,278.9 168.0,278.9 C173.3,278.9 178.7,283.7 184.0,284.0 C189.3,284.3 194.7,280.6 200.0,280.6 C205.3,280.6 210.7,285.4 216.0,284.0 C221.3,282.6 226.7,278.1 232.0,272.2 C237.3,266.3 242.7,248.1 248.0,248.6 C253.3,249.2 258.7,273.6 264.0,275.6 C269.3,277.5 274.7,264.9 280.0,260.4 C285.3,255.9 290.7,252.3 296.0,248.6 C301.3,245.0 306.7,234.3 312.0,238.5 C317.3,242.7 322.7,267.4 328.0,273.9 C333.3,280.4 338.7,276.1 344.0,277.3 C349.3,278.4 354.7,280.1 360.0,280.6 C365.3,281.2 370.7,285.1 376.0,280.6 C381.3,276.1 386.7,255.9 392.0,253.7 C397.3,251.4 402.7,262.1 408.0,267.2 C413.3,272.2 418.7,281.2 424.0,284.0 C429.3,286.8 434.7,284.0 440.0,284.0 C445.3,284.0 450.7,284.0 456.0,284.0 C461.3,284.0 466.7,284.3 472.0,284.0 C477.3,283.7 482.7,282.3 488.0,282.3 C493.3,282.3 498.7,284.3 504.0,284.0 C509.3,283.7 514.7,280.6 520.0,280.6 C525.3,280.6 530.7,283.4 536.0,284.0 C541.3,284.6 546.7,284.0 552.0,284.0 C557.3,284.0 562.7,284.8 568.0,284.0 C573.3,283.2 578.7,284.0 584.0,278.9 C589.3,273.9 594.7,254.8 600.0,253.7 C605.3,252.6 610.7,267.7 616.0,272.2 C621.3,276.7 626.7,280.9 632.0,280.6 C637.3,280.4 642.7,277.0 648.0,270.5 C653.3,264.1 658.7,247.8 664.0,241.9 C669.3,236.0 674.7,234.0 680.0,235.2 C685.3,236.3 690.7,242.7 696.0,248.6 C701.3,254.5 706.7,274.7 712.0,270.5 C717.3,266.3 722.7,233.8 728.0,223.4 C733.3,213.0 738.7,219.4 744.0,208.2 C749.3,197.0 754.7,160.5 760.0,156.0 C765.3,151.5 770.7,165.8 776.0,181.3 C781.3,196.7 786.7,238.8 792.0,248.6 C797.3,258.5 802.7,249.8 808.0,240.2 C813.3,230.7 818.7,193.1 824.0,191.4 C829.3,189.7 834.7,221.7 840.0,230.1 C845.3,238.5 850.7,250.9 856.0,241.9 C861.3,232.9 869.3,187.2 872.0,176.2 L872.0,284 L56,284 Z" fill="url(#area)" class="fade" style="animation-delay:.8s;animation-duration:1.2s"/>
+<path d="M56.0,252.0 C58.7,256.2 66.7,275.0 72.0,277.3 C77.3,279.5 82.7,266.9 88.0,265.5 C93.3,264.1 98.7,267.7 104.0,268.8 C109.3,270.0 114.7,271.6 120.0,272.2 C125.3,272.8 130.7,270.2 136.0,272.2 C141.3,274.2 146.7,282.9 152.0,284.0 C157.3,285.1 162.7,278.9 168.0,278.9 C173.3,278.9 178.7,283.7 184.0,284.0 C189.3,284.3 194.7,280.6 200.0,280.6 C205.3,280.6 210.7,285.4 216.0,284.0 C221.3,282.6 226.7,278.1 232.0,272.2 C237.3,266.3 242.7,248.1 248.0,248.6 C253.3,249.2 258.7,273.6 264.0,275.6 C269.3,277.5 274.7,264.9 280.0,260.4 C285.3,255.9 290.7,252.3 296.0,248.6 C301.3,245.0 306.7,234.3 312.0,238.5 C317.3,242.7 322.7,267.4 328.0,273.9 C333.3,280.4 338.7,276.1 344.0,277.3 C349.3,278.4 354.7,280.1 360.0,280.6 C365.3,281.2 370.7,285.1 376.0,280.6 C381.3,276.1 386.7,255.9 392.0,253.7 C397.3,251.4 402.7,262.1 408.0,267.2 C413.3,272.2 418.7,281.2 424.0,284.0 C429.3,286.8 434.7,284.0 440.0,284.0 C445.3,284.0 450.7,284.0 456.0,284.0 C461.3,284.0 466.7,284.3 472.0,284.0 C477.3,283.7 482.7,282.3 488.0,282.3 C493.3,282.3 498.7,284.3 504.0,284.0 C509.3,283.7 514.7,280.6 520.0,280.6 C525.3,280.6 530.7,283.4 536.0,284.0 C541.3,284.6 546.7,284.0 552.0,284.0 C557.3,284.0 562.7,284.8 568.0,284.0 C573.3,283.2 578.7,284.0 584.0,278.9 C589.3,273.9 594.7,254.8 600.0,253.7 C605.3,252.6 610.7,267.7 616.0,272.2 C621.3,276.7 626.7,280.9 632.0,280.6 C637.3,280.4 642.7,277.0 648.0,270.5 C653.3,264.1 658.7,247.8 664.0,241.9 C669.3,236.0 674.7,234.0 680.0,235.2 C685.3,236.3 690.7,242.7 696.0,248.6 C701.3,254.5 706.7,274.7 712.0,270.5 C717.3,266.3 722.7,233.8 728.0,223.4 C733.3,213.0 738.7,219.4 744.0,208.2 C749.3,197.0 754.7,160.5 760.0,156.0 C765.3,151.5 770.7,165.8 776.0,181.3 C781.3,196.7 786.7,238.8 792.0,248.6 C797.3,258.5 802.7,249.8 808.0,240.2 C813.3,230.7 818.7,193.1 824.0,191.4 C829.3,189.7 834.7,221.7 840.0,230.1 C845.3,238.5 850.7,250.9 856.0,241.9 C861.3,232.9 869.3,187.2 872.0,176.2" fill="none" stroke="url(#brand)" stroke-width="2.5" stroke-linecap="round" class="draw"/>
+<g class="fade" style="animation-delay:1.6s"><circle cx="760.0" cy="156.0" r="9" fill="#58A6FF" opacity=".18"/><circle cx="760.0" cy="156.0" r="4" fill="#0D1117" stroke="#58A6FF" stroke-width="2"/></g>
+</svg>
