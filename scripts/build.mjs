@@ -13,7 +13,7 @@ import { THEMES } from './lib/svg.mjs';
 import { fetchGitHub } from './data.mjs';
 import { ENDPOINTS, runChecks, summarizeEndpoints } from './monitor.mjs';
 import { heal, findImages, recordHealIncidents } from './heal.mjs';
-import { summarize, renderOverview, renderLanguages, renderActivity } from './cards/stats.mjs';
+import { summarize, renderActivity } from './cards/stats.mjs';
 import { toPods, renderCluster } from './cards/cluster.mjs';
 import { renderStatus } from './cards/status.mjs';
 import { renderIncidents } from './cards/incidents.mjs';
@@ -73,8 +73,6 @@ const endpoints = summarizeEndpoints(state, ENDPOINTS, now);
 const since = state.monitoringSince ?? new Date(now).toISOString();
 const files = {};
 for (const theme of Object.keys(THEMES)) {
-  files[`overview-${theme}.svg`] = renderOverview(data, stats, theme);
-  files[`languages-${theme}.svg`] = renderLanguages(data, stats, theme);
   files[`activity-${theme}.svg`] = renderActivity(data, stats, theme);
   files[`cluster-${theme}.svg`] = renderCluster(pods, theme, { namespace: login });
   files[`status-${theme}.svg`] = renderStatus(endpoints, theme, { now, since });
@@ -85,6 +83,6 @@ files['state.json'] = `${JSON.stringify(state)}\n`;
 await mkdir(outDir, { recursive: true });
 await Promise.all(Object.entries(files).map(([name, body]) => writeFile(join(outDir, name), body)));
 console.log(`wrote ${Object.keys(files).length} files to ${outDir}/ ·`, {
-  contributions: stats.total, streak: stats.current, pods: pods.length,
+  contributions: stats.total, pods: pods.length,
   openIncidents: (state.incidents ?? []).filter((i) => !i.resolvedAt).length,
 });

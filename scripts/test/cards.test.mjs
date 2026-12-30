@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { summarize, renderOverview, renderLanguages, renderActivity } from '../cards/stats.mjs';
+import { summarize, renderActivity } from '../cards/stats.mjs';
 import { toPods, renderCluster } from '../cards/cluster.mjs';
 import { renderStatus } from '../cards/status.mjs';
 import { renderIncidents } from '../cards/incidents.mjs';
@@ -31,8 +31,7 @@ const repo = (name, extra = {}) => ({
 });
 
 const DATA = {
-  login: 'vishwab0815', name: 'Vishwanath B', createdAt: '2025-11-09T06:02:40Z', followers: 3, pullRequests: 22,
-  publicRepos: 4, commitsThisYear: 300,
+  login: 'vishwab0815', createdAt: '2025-11-09T06:02:40Z',
   repos: [
     repo('ASTRA'),
     repo('Quick-Bite', { pushedAt: iso(NOW - 300 * DAY), primaryLanguage: null }),
@@ -73,8 +72,6 @@ test('every card renders in both themes, empty and populated', () => {
   ];
 
   for (const theme of ['dark', 'light']) {
-    assertSvg(renderOverview(DATA, stats, theme));
-    assertSvg(renderLanguages(DATA, stats, theme));
     assertSvg(renderActivity(DATA, stats, theme));
     assertSvg(renderCluster(pods, theme, { namespace: 'vishwab0815' }));
     assertSvg(renderCluster([], theme, { namespace: 'vishwab0815' }));

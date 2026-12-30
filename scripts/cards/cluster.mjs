@@ -8,7 +8,7 @@ import { THEMES, esc, frame, dot, truncate } from '../lib/svg.mjs';
 
 const DAY = 86400e3;
 const WEEKS = 8;
-export const MAX_PODS = 10;
+const MAX_PODS = 10;
 const SHORT_LANG = { 'Jupyter Notebook': 'Jupyter' };
 
 function kubeAge(ms) {
@@ -102,7 +102,7 @@ export function renderCluster(pods, theme, { namespace }) {
   return frame({
     width: W, height: H, theme,
     title: 'Live cluster',
-    meta: 'every repo is a pod · refreshed hourly',
+    meta: 'every repo is a pod',
     label: `Cluster view of ${namespace}'s repositories: ${summary}`,
     body: `<style>
   .cursor { animation: blink 1.1s steps(1) infinite; } @keyframes blink { 50% { opacity: 0; } }

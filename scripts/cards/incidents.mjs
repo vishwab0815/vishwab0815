@@ -5,7 +5,7 @@ import { THEMES, esc, frame, dot, duration, ago, truncate, shortDate } from '../
 const SHOW = 5;
 const DAY = 86400e3;
 
-export function incidentStats(incidents, now) {
+function incidentStats(incidents, now) {
   const recent = incidents.filter((i) => now - Date.parse(i.openedAt) <= 90 * DAY);
   const resolved = recent.filter((i) => i.resolvedAt);
   const mttr = resolved.length
@@ -19,7 +19,7 @@ export function renderIncidents(incidents, theme, { now, monitored, since }) {
   const W = 900;
   const list = [...incidents].sort((a, b) => b.openedAt.localeCompare(a.openedAt)).slice(0, SHOW);
   const s = incidentStats(incidents, now);
-  const watching = `${monitored.widgets} widgets and ${monitored.endpoints} endpoints watched hourly`;
+  const watching = `${monitored.widgets ? `${monitored.widgets} widgets and ` : ''}${monitored.endpoints} demos watched`;
 
   if (!list.length) {
     const H = 196;

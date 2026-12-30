@@ -1,7 +1,7 @@
 name: Profile
 
 # Runs the profile like a production system, every hour:
-#   1. tests the generator          4. renders every card + the contribution snake
+#   1. tests the generator          4. renders every card
 #   2. checks the live demos         5. publishes them to the `output` branch
 #   3. self-heals broken widgets     6. commits any README healing back to main
 # State (uptime samples, incident log) lives in state.json on the `output` branch.
@@ -50,14 +50,6 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_USER: ${{ github.repository_owner }}
           STATE_IN: ${{ runner.temp }}/state.json
-
-      - name: Generate contribution snake
-        uses: Platane/snk/svg-only@v3
-        with:
-          github_user_name: ${{ github.repository_owner }}
-          outputs: |
-            dist/github-contribution-grid-snake.svg
-            dist/github-contribution-grid-snake-dark.svg?palette=github-dark&color_snake=#58A6FF
 
       - name: Publish to output branch
         uses: crazy-max/ghaction-github-pages@v5

@@ -6,11 +6,8 @@ const DAY = 86400e3;
 
 const PROFILE_QUERY = `query($login: String!, $since8w: GitTimestamp!, $since7d: GitTimestamp!) {
   user(login: $login) {
-    login name createdAt
-    followers { totalCount }
-    pullRequests { totalCount }
+    login createdAt
     repositories(first: 100, ownerAffiliations: OWNER, isFork: false, privacy: PUBLIC, orderBy: {field: PUSHED_AT, direction: DESC}) {
-      totalCount
       nodes {
         name isArchived createdAt pushedAt stargazerCount
         primaryLanguage { name color }
@@ -28,7 +25,6 @@ const PROFILE_QUERY = `query($login: String!, $since8w: GitTimestamp!, $since7d:
 const CALENDAR_QUERY = `query($login: String!, $from: DateTime!, $to: DateTime!) {
   user(login: $login) {
     contributionsCollection(from: $from, to: $to) {
-      totalCommitContributions
       contributionCalendar { weeks { contributionDays { date contributionCount } } }
     }
   }
@@ -43,26 +39,18 @@ export async function fetchGitHub({ login, token, now }) {
 
   // contributionsCollection spans at most one year, so walk calendar years since signup.
   const days = new Map();
-  let commitsThisYear = 0;
   const thisYear = new Date(now).getUTCFullYear();
   for (let year = new Date(user.createdAt).getUTCFullYear(); year <= thisYear; year++) {
     const from = Math.max(Date.UTC(year, 0, 1), Date.parse(user.createdAt));
     const to = Math.min(Date.UTC(year, 11, 31, 23, 59, 59), now);
     const { user: u } = await graphql(token, CALENDAR_QUERY, { login, from: iso(from), to: iso(to) });
-    const cc = u.contributionsCollection;
-    if (year === thisYear) commitsThisYear = cc.totalCommitContributions;
-    for (const w of cc.contributionCalendar.weeks)
+    for (const w of u.contributionsCollection.contributionCalendar.weeks)
       for (const d of w.contributionDays) days.set(d.date, d.contributionCount);
   }
 
   return {
     login: user.login,
-    name: user.name || user.login,
     createdAt: user.createdAt,
-    followers: user.followers.totalCount,
-    pullRequests: user.pullRequests.totalCount,
-    publicRepos: user.repositories.totalCount,
-    commitsThisYear,
     repos: user.repositories.nodes.map((r) => {
       const head = r.defaultBranchRef?.target;
       return {

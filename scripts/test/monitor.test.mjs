@@ -97,3 +97,9 @@ test('samples older than 90 days are dropped and days bucket correctly', async (
   assert.equal(b.up, true);
   assert.equal(b.host, 'b.example');
 });
+
+test('demos that are no longer watched are forgotten', async () => {
+  const state = { checks: { A: [], Retired: [[NOW / 1000, 1, 50]] } };
+  await runChecks(state, EPS, NOW, async () => ({ ok: true, code: 200, ms: 200 }));
+  assert.deepEqual(Object.keys(state.checks).sort(), ['A', 'B']);
+});

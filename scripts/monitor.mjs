@@ -4,14 +4,15 @@ import { openIncident, resolveIncident } from './lib/incidents.mjs';
 
 export const ENDPOINTS = [
   { name: 'Portfolio', url: 'https://vishwa-b.vercel.app/' },
-  { name: 'CTF-CyberPunk', url: 'https://ctfcybersec.vercel.app/' },
-  { name: 'BotTrainer', url: 'https://llm-trainer.streamlit.app/' },
-  { name: 'TaskFlow', url: 'https://task-flow-slots.vercel.app/' },
+  { name: 'Tailzyy', url: 'https://tailzyy.vercel.app/' },
+  { name: 'PhishGuard', url: 'https://phishguard-in.vercel.app/' },
   { name: 'Quick-Bite', url: 'https://quick-bite-bbgx.onrender.com/' },
+  { name: 'CTF-CyberPunk', url: 'https://ctfcybersec.vercel.app/' },
+  { name: 'TaskFlow', url: 'https://task-flow-slots.vercel.app/' },
 ];
 
 const DAY = 86400e3;
-export const WINDOW_DAYS = 90;
+const WINDOW_DAYS = 90;
 const TIMEOUT = 45e3; // free tiers (Render, Streamlit) cold-start slowly
 const MAX_REDIRECTS = 8;
 
@@ -86,6 +87,8 @@ export async function runChecks(state, endpoints, now, check = checkEndpoint) {
   const results = await Promise.all(endpoints.map(async (e) => ({ ...e, ...(await check(e.url)) })));
   state.checks ??= {};
   state.monitoringSince ??= new Date(now).toISOString();
+  // Forget demos that are no longer watched.
+  for (const name of Object.keys(state.checks)) if (!endpoints.some((e) => e.name === name)) delete state.checks[name];
   const cutoff = (now - WINDOW_DAYS * DAY) / 1000;
   for (const r of results) {
     const samples = (state.checks[r.name] ?? []).filter(([t]) => t >= cutoff);

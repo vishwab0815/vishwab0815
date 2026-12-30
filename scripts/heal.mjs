@@ -20,7 +20,7 @@ export function findImages(readme, isOwn = () => false) {
   return found.filter((i) => !isOwn(i.url));
 }
 
-export async function probeImage(url, attempts = 3) {
+async function probeImage(url, attempts = 3) {
   for (let i = 0; i < attempts; i++) {
     try {
       const res = await fetch(url, { signal: AbortSignal.timeout(15e3), headers: { 'User-Agent': 'vishwab0815-heal/1.0' } });

@@ -5,7 +5,7 @@ import { THEMES, esc, frame, dot, shortDate, truncate } from '../lib/svg.mjs';
 export function renderStatus(endpoints, theme, { now, since }) {
   const t = THEMES[theme];
   const W = 900, top = 124, rowH = 52, barX = 244, barW = 4.6, gap = 1.4;
-  const H = top + endpoints.length * rowH + 30;
+  const H = top + endpoints.length * rowH + 40;
 
   const down = endpoints.filter((e) => e.up === false);
   const known = endpoints.some((e) => e.up !== null);
@@ -18,7 +18,7 @@ export function renderStatus(endpoints, theme, { now, since }) {
   const banner = `<rect x="24" y="54" width="${W - 48}" height="42" rx="8" fill="${color}" fill-opacity=".1" stroke="${color}" stroke-opacity=".35"/>
 ${dot(46, 75, color, known)}
 <text x="62" y="80" font-size="14" font-weight="600">${esc(state)}</text>
-<text x="${W - 40}" y="80" class="small" text-anchor="end">checked hourly · last run ${shortDate(checkedAt.slice(0, 10))}, ${checkedAt.slice(11, 16)} UTC</text>`;
+<text x="${W - 40}" y="80" class="small" text-anchor="end">checked several times a day · last run ${shortDate(checkedAt.slice(0, 10))}, ${checkedAt.slice(11, 16)} UTC</text>`;
 
   const barColor = (r) => (r === null ? t.grid : r === 1 ? t.good : r === 0 ? t.bad : t.warn);
   const rows = endpoints.map((e, i) => {
@@ -37,7 +37,7 @@ ${dot(46, 75, color, known)}
   }).join('\n');
 
   const barsEnd = barX + (endpoints[0]?.days.length ?? 90) * (barW + gap) - gap;
-  const legendY = top + endpoints.length * rowH + 4;
+  const legendY = top + endpoints.length * rowH + 14;
   const legend = `<text x="24" y="${legendY}" class="small">monitoring since ${shortDate(since?.slice(0, 10))}</text>
 <text x="${barX}" y="${legendY}" class="small">90 days ago</text>
 <text x="${barsEnd.toFixed(1)}" y="${legendY}" class="small" text-anchor="end">today</text>`;

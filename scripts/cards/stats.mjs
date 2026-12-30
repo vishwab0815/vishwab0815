@@ -1,10 +1,10 @@
-// Overview, languages and contribution-activity cards.
+// Contribution activity and languages, on one card.
 
 import { THEMES, esc, fmt, MONTHS, shortDate, frame } from '../lib/svg.mjs';
 
 // Notebook outputs inflate byte counts and drown out real source code.
 const EXCLUDED_LANGUAGES = new Set(['Jupyter Notebook']);
-const TOP_LANGUAGES = 6;
+const TOP_LANGUAGES = 5;
 
 // ---------------------------------------------------------------- stats
 
@@ -16,11 +16,6 @@ export function summarize(data, today = new Date().toISOString().slice(0, 10)) {
     run = d.count > 0 ? run + 1 : 0;
     longest = Math.max(longest, run);
   }
-  // Today still counts as "in progress": a streak survives until a full day is missed.
-  let current = 0;
-  let i = days.length - 1;
-  if (i >= 0 && days[i].count === 0) i--;
-  for (; i >= 0 && days[i].count > 0; i--) current++;
 
   const total = days.reduce((s, d) => s + d.count, 0);
   const best = days.reduce((b, d) => (d.count > b.count ? d : b), { date: null, count: 0 });
@@ -49,68 +44,12 @@ export function summarize(data, today = new Date().toISOString().slice(0, 10)) {
   if (rest > 0) languages.push({ name: 'Other', color: null, size: rest, pct: (rest / totalBytes) * 100 });
 
   return {
-    total, current, longest, best, weeks, languages,
-    stars: data.repos.reduce((s, r) => s + r.stars, 0),
+    total, longest, best, weeks, languages,
     activeDays: days.filter((d) => d.count > 0).length,
   };
 }
 
 // ---------------------------------------------------------------- cards
-
-export function renderOverview(data, stats, theme) {
-  const t = THEMES[theme];
-  const metrics = [
-    ['Stars earned', stats.stars, t.warm],
-    [`Commits in ${new Date().getUTCFullYear()}`, data.commitsThisYear, t.good],
-    ['Pull requests', data.pullRequests, t.accent2],
-    ['Public repos', data.publicRepos, t.accent],
-    ['Followers', data.followers, t.good],
-    ['Active days', stats.activeDays, t.accent2],
-  ];
-  const body = metrics.map(([label, value, color], i) => {
-    const x = 24 + (i % 3) * 136;
-    const y = 76 + Math.floor(i / 3) * 70;
-    return `<g class="fade" style="animation-delay:${0.1 + i * 0.08}s">
-  <circle cx="${x + 4}" cy="${y - 4}" r="4" fill="${color}"/>
-  <text x="${x + 14}" y="${y}" class="label">${esc(label)}</text>
-  <text x="${x}" y="${y + 32}" class="num">${fmt(value)}</text>
-</g>`;
-  }).join('\n');
-  return frame({
-    width: 440, height: 220, theme, title: 'GitHub overview',
-    label: `${data.login} GitHub overview: ${metrics.map(([l, v]) => `${l} ${v}`).join(', ')}`,
-    body,
-  });
-}
-
-export function renderLanguages(data, stats, theme) {
-  const t = THEMES[theme];
-  const langs = stats.languages;
-  const barX = 24, barW = 392, barY = 58;
-  let x = barX;
-  const segments = langs.map((l) => {
-    const w = (l.pct / 100) * barW;
-    const seg = `<rect x="${x.toFixed(2)}" y="${barY}" width="${Math.max(w, 0).toFixed(2)}" height="10" fill="${l.color ?? t.muted}"/>`;
-    x += w;
-    return seg;
-  }).join('');
-  const legend = langs.map((l, i) => {
-    const col = i % 2, row = Math.floor(i / 2);
-    const lx = 24 + col * 200, ly = 100 + row * 28;
-    return `<g class="fade" style="animation-delay:${0.3 + i * 0.07}s">
-  <circle cx="${lx + 5}" cy="${ly - 4}" r="5" fill="${l.color ?? t.muted}"/>
-  <text x="${lx + 18}" y="${ly}" font-size="13">${esc(l.name)}</text>
-  <text x="${lx + 182}" y="${ly}" font-size="13" text-anchor="end" class="muted" style="font-variant-numeric:tabular-nums">${l.pct.toFixed(1)}%</text>
-</g>`;
-  }).join('\n');
-  return frame({
-    width: 440, height: 220, theme, title: 'Most used languages',
-    label: `Most used languages: ${langs.map((l) => `${l.name} ${l.pct.toFixed(1)}%`).join(', ')}`,
-    body: `<clipPath id="bar"><rect x="${barX}" y="${barY}" width="${barW}" height="10" rx="5"/></clipPath>
-<g clip-path="url(#bar)"><g class="grow">${segments}</g></g>
-${legend}`,
-  });
-}
 
 // Catmull-Rom spline through the points, as cubic Bézier segments.
 function smoothPath(pts) {
@@ -127,11 +66,11 @@ function smoothPath(pts) {
 
 export function renderActivity(data, stats, theme) {
   const t = THEMES[theme];
-  const W = 900, H = 330;
+  const W = 900, H = 396;
   const kpis = [
     ['Total contributions', fmt(stats.total), `since ${shortDate(data.createdAt.slice(0, 10))}`],
-    ['Current streak', `${stats.current} day${stats.current === 1 ? '' : 's'}`, stats.current ? 'keep it going' : 'starts with the next commit'],
-    ['Longest streak', `${stats.longest} day${stats.longest === 1 ? '' : 's'}`, 'personal best'],
+    ['Active days', fmt(stats.activeDays), 'with at least one contribution'],
+    ['Longest streak', `${stats.longest} day${stats.longest === 1 ? '' : 's'}`, 'in a row'],
     ['Best day', fmt(stats.best.count), shortDate(stats.best.date)],
   ];
   const kpiSvg = kpis.map(([label, value, sub], i) => {
@@ -176,9 +115,28 @@ export function renderActivity(data, stats, theme) {
     ? `<g class="fade" style="animation-delay:1.6s"><circle cx="${pts[peak][0].toFixed(1)}" cy="${pts[peak][1].toFixed(1)}" r="9" fill="${t.accent}" opacity=".18"/><circle cx="${pts[peak][0].toFixed(1)}" cy="${pts[peak][1].toFixed(1)}" r="4" fill="${t.bg}" stroke="${t.accent}" stroke-width="2"/></g>`
     : '';
 
+  // Shares of public code, tinted from one brass so the bar belongs to the card.
+  const barY = 336, barW = W - 48;
+  const tint = (i) => Math.max(0.16, 1 - i * 0.19).toFixed(2);
+  let bx = 24, lx = 24;
+  const segments = stats.languages.map((l, i) => {
+    const w = (l.pct / 100) * barW;
+    const rect = `<rect x="${bx.toFixed(1)}" y="${barY}" width="${Math.max(w - 2, 0.5).toFixed(1)}" height="8" rx="2" fill="${t.accent}" fill-opacity="${tint(i)}"/>`;
+    bx += w;
+    return rect;
+  }).join('');
+  const legend = stats.languages.map((l, i) => {
+    const pct = `${l.pct.toFixed(1)}%`;
+    const item = `<rect x="${lx.toFixed(1)}" y="${barY + 23}" width="9" height="9" rx="2" fill="${t.accent}" fill-opacity="${tint(i)}"/>
+<text x="${(lx + 15).toFixed(1)}" y="${barY + 32}" font-size="12.5">${esc(l.name)} <tspan class="muted tab">${pct}</tspan></text>`;
+    lx += 15 + (l.name.length + pct.length + 1) * 7 + 22;
+    return item;
+  }).join('\n');
+  const languages = `<g class="grow" style="animation-delay:.6s">${segments}</g>\n<g class="fade" style="animation-delay:1s">${legend}</g>`;
+
   return frame({
-    width: W, height: H, theme, title: 'Contribution activity · last 52 weeks',
-    label: `Contribution activity: ${stats.total} total contributions, current streak ${stats.current} days, longest streak ${stats.longest} days`,
+    width: W, height: H, theme, title: 'The last 52 weeks',
+    label: `Contribution activity: ${stats.total} total contributions, ${stats.activeDays} active days, longest streak ${stats.longest} days. Languages: ${stats.languages.map((l) => `${l.name} ${l.pct.toFixed(1)}%`).join(', ')}`,
     body: `<defs>
   <linearGradient id="area" x1="0" x2="0" y1="0" y2="1">
     <stop offset="0" stop-color="${t.accent}" stop-opacity=".35"/><stop offset="1" stop-color="${t.accent}" stop-opacity="0"/>
@@ -189,6 +147,7 @@ ${grid}
 ${months}
 <path d="${area}" fill="url(#area)" class="fade" style="animation-delay:.8s;animation-duration:1.2s"/>
 <path d="${line}" fill="none" stroke="url(#brand)" stroke-width="2.5" stroke-linecap="round" class="draw"/>
-${peakDot}`,
+${peakDot}
+${languages}`,
   });
 }
